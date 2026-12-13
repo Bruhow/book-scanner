@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; img-src data:">
+  <title>Book Scanner · Capture preview</title>
+  <link rel="stylesheet" href="preview.css">
+  <script defer src="workflow.js"></script>
+  <script defer src="preview.js"></script>
+</head>
+<body>
+  <header><div class="wrap mast">
+    <div class="name"><svg width="33" height="30" viewBox="0 0 36 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+      <path d="M18 9 4 4v17l14 5 14-5V4L18 9v17M9 1l9 4 9-4"/></svg>Book Scanner</div>
+    <span class="mode">Offline preview</span>
+  </div></header>
+  <main class="wrap">
+    <div class="intro">
+      <div><h1>Capture a spread</h1>
+      <p>Try the scan sequence with two simulated cameras. No hardware required.</p></div>
+      <div class="actions"><button id="reset">Reset</button><button id="run" class="primary">▶ &nbsp;Run preview</button></div>
+    </div>
+    <noscript>Enable JavaScript to run this local preview.</noscript>
+    <div class="layout">
+      <section class="stage">
+        <div class="bench">
+          <div class="strip"><span id="status" role="status">Ready</span><span id="meter">Lights off</span></div>
+          <div class="spread" aria-hidden="true">
+            <div class="page left"><div><i></i><i></i><i></i></div></div>
+            <div class="page right"><div><i></i><i></i><i></i></div></div>
+            <b class="bracket tl"></b><b class="bracket tr"></b><b class="bracket bl"></b><b class="bracket br"></b>
+          </div>
+          <div class="cameras"><span id="cam1">01 · Left page</span><span id="cam2">02 · Right page</span></div>
+        </div>
+        <div class="result" aria-live="polite">
+          <div><h2 id="outcome">Ready for a test run</h2><p id="detail">Choose your settings, then press Run preview.</p></div>
+          <div class="count"><strong id="count">0</strong><span id="unit">pages</span></div>
+        </div>
+      </section>
+      <section class="panel">
+        <h2>Scan sequence</h2>
+        <fieldset id="settings" aria-label="Scan sequence settings">
+          <div class="step" id="start"><span class="number">1</span><strong>Start</strong><span class="hint">Manual</span></div>
+          <div class="step" id="lights"><span class="number">2</span><label for="brightness">Lighting</label>
+            <div class="level"><input id="brightness" type="range" min="1" max="100" value="80"><output id="percent" for="brightness">80%</output></div>
+          </div>
+          <div class="step" id="delay"><span class="number">3</span><label for="ms">Wait</label>
+            <select id="ms"><option value="0">No pause</option><option value="250">250 ms</option><option value="500">500 ms</option><option value="1000" selected>1 second</option><option value="2000">2 seconds</option><option value="5000">5 seconds</option></select>
+          </div>
+          <div class="step" id="camera"><span class="number">4</span><label for="side">Capture</label>
+            <select id="side"><option value="both">Both pages</option><option value="0">Left only</option><option value="1">Right only</option></select>
+          </div>
+          <div class="format"><label for="size">Image size</label><select id="size"></select></div>
+          <label class="fault"><input type="checkbox" id="fail">Simulate camera 2 going offline</label>
+        </fieldset>
+      </section>
+    </div>
+    <section class="log">
+      <h2>Run log</h2>
+      <ol id="events"><li>Activity from the next test will appear here.</li></ol>
+    </section>
+    <footer>This preview simulates timing and page counts. It does not take photographs or control a scanner.</footer>
+  </main>
+</body>
+</html>
