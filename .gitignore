@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+scanner-venv/
+
+# Scanner photographs
+captures/
+capture-trash/
+
+# Machine-specific data
+machine-activity.json
+camera-engine.sock
+*.log
+*.db
+*.sqlite
+*.sqlite3
+
+# Passwords and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+
+# Internal project records
+SESSION_TIME_LOG.md
+PROJECT_ACTIVITY_LOG.md
+
+# Build files and caches
+.cache/
+.pytest_cache/
+node_modules/
+dist/
+build/
+
+# Computer-specific files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
